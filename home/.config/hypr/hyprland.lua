@@ -37,6 +37,49 @@ hl.monitor({
 -- Loaded last so it wins over the blocks above; skipped until you first press Apply.
 if package.searchpath("monitors", package.path) then require("monitors") end
 
+-- Lid: with an external monitor on, logind ignores the lid (HandleLidSwitchDocked=ignore in
+-- /etc/systemd/logind.conf.d/lid.conf), so closing it turns the laptop screens off here and
+-- opening it reloads the config, which brings them back as the monitor rules say.
+-- Without an external monitor, closing the lid still suspends.
+local function lid_closed()
+    for _, name in ipairs({ "LID0", "LID", "LID1" }) do
+        local f = io.open("/proc/acpi/button/lid/" .. name .. "/state")
+        if f then
+            local state = f:read("a")
+            f:close()
+            return state:find("closed") ~= nil
+        end
+    end
+    return false
+end
+local function external_on(except)  -- any non-laptop monitor enabled (other than `except`)
+    for _, m in ipairs(hl.get_monitors()) do
+        if not m.name:match("^eDP") and m.name ~= "FALLBACK" and m.name ~= except then return true end
+    end
+    return false
+end
+local function laptop_screens_off()
+    if not external_on() then return end
+    for _, m in ipairs(hl.get_monitors({ all = true })) do
+        if m.name:match("^eDP") then hl.monitor({ output = m.name, disabled = true }) end
+    end
+end
+local function laptop_screens_restore()
+    for _, m in ipairs(hl.get_monitors({ all = true })) do
+        if m.name:match("^eDP") and not m.enabled then
+            hl.dispatch(hl.dsp.reload_config())
+            return
+        end
+    end
+end
+if lid_closed() then laptop_screens_off() end  -- config reloaded with the lid closed
+hl.on("monitor.added", function() if lid_closed() then laptop_screens_off() end end)
+hl.on("monitor.removed", function(m)  -- last external unplugged: laptop screens back
+    if not m.name:match("^eDP") and not external_on(m.name) then laptop_screens_restore() end
+end)
+hl.bind("switch:on:Lid Switch", laptop_screens_off, { locked = true, description = "Lid closed: laptop screens off (external monitor on)" })
+hl.bind("switch:off:Lid Switch", laptop_screens_restore, { locked = true, description = "Lid opened: laptop screens back on" })
+
 
 ---------------------
 ---- MY PROGRAMS ----

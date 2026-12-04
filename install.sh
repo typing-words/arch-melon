@@ -118,7 +118,7 @@ echo "$REPO" > "$DATA/source"
 say "System files"
 cat <<'EOF'
     /etc/systemd/logind.conf.d/power-key.conf  power key opens the power menu
-    /etc/systemd/logind.conf.d/lid.conf        closing the lid suspends
+    /etc/systemd/logind.conf.d/lid.conf        closing the lid suspends (unless an external monitor is on)
     /etc/ly/config.ini                         Ly login screen theme
     /etc/iwd/main.conf                         Wi-Fi with iwd (only if NetworkManager is off)
     /etc/pam.d/polkit-1                        cancelling a password window is not a failed login

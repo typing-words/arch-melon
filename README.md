@@ -290,7 +290,7 @@ All in `~/.local/bin` unless noted.
 | Network | iwd (Wi-Fi + DHCP) and systemd-resolved (DNS), TUIs impala and bluetui. If NetworkManager is in use, the installer keeps it |
 | Login | Ly (only enabled when no other login manager is) |
 | Power key | Opens the power menu instead of shutting down |
-| Lid | Suspends |
+| Lid | Suspends; with an external monitor on, it only turns the laptop screens off |
 | Passwords | Cancelling a polkit password window doesn't count as a failed login; 3 wrong passwords lock for 1 minute |
 | Monitors | Any monitor at its preferred mode, placed automatically; arrange them in the display settings app (`Super + Ctrl + X`) or in `hyprland.lua` |
 | Input | US international layout (dead keys: `'` + `a` = á), Right Alt is a normal Alt, 3-finger swipe changes workspace |
