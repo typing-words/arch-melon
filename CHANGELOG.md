@@ -2,11 +2,6 @@
 
 ## Unreleased
 
-- Closing the lid with an external monitor on no longer suspends: it turns the laptop
-  screens off and everything keeps running on the external one. Opening the lid brings them
-  back; unplugging the monitor with the lid closed suspends as before. `lid.conf` now has
-  `HandleLidSwitchDocked=ignore` and `hyprland.lua` handles the lid switch (screens named
-  `eDP-*`). Re-run `install.sh` and reboot to pick up the new `lid.conf`.
 - Display settings app: `Super + Ctrl + X` opens nwg-displays (floating) to arrange
   monitors and pick resolution, refresh rate and scale with the mouse. It saves to
   `~/.config/hypr/monitors.lua` (and `workspaces.lua`), which `hyprland.lua` loads after its

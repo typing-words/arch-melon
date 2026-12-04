@@ -12,7 +12,7 @@ To reinstall one by hand:
 | File | What it does |
 |---|---|
 | `etc/systemd/logind.conf.d/power-key.conf` | The power key opens the rofi power menu instead of shutting down |
-| `etc/systemd/logind.conf.d/lid.conf` | Closing the lid suspends (on battery and charger); with an external monitor on, logind leaves it to Hyprland, which turns the laptop screens off |
+| `etc/systemd/logind.conf.d/lid.conf` | Closing the lid suspends (on battery, charger and docked) |
 | `etc/ly/config.ini` | Ly login screen look (Doom fire animation, palette colors) |
 | `etc/iwd/main.conf` | iwd handles Wi-Fi with its own DHCP, DNS through systemd-resolved. Skipped when NetworkManager is enabled |
 | `etc/pam.d/polkit-1` | Same as `system-auth`, except that closing a polkit password window (Cancel / Esc / Super+C) is not counted as a failed login by pam_faillock. Wrong passwords still are |

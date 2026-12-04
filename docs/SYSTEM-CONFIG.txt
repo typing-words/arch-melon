@@ -29,15 +29,8 @@ Where it comes from: the arch-melon repo (see INSTALLATION & FILES).
                           so the power key opens the rofi power menu instead
                           of shutting down.
   Lid
-    Lid closed .......... suspend, on battery and on charger
+    Lid closed .......... suspend, on battery, on charger and docked
                           (/etc/systemd/logind.conf.d/lid.conf).
-    Docked .............. With an external monitor on, logind ignores the
-                          lid (HandleLidSwitchDocked=ignore) and hyprland.lua
-                          turns the laptop screens (eDP-*) off instead.
-                          Opening the lid reloads the config, which brings
-                          them back. Unplugging the monitor with the lid
-                          closed suspends. Closing the lid docked doesn't
-                          lock the screen.
   Audio
     PipeWire ............ pipewire + pipewire-pulse (apps that speak
                           PulseAudio) + pipewire-alsa + wireplumber (session
