@@ -115,7 +115,7 @@ Send only a signal some module has in its `"signal"`: an unassigned one, like
 Hardware-specific values, where they are and how to find the right one:
 | Setting | Where | Find it with |
 |---|---|---|
-| Monitors (name, mode, position, scale) and which workspace opens where | `hyprland.lua`: `hl.monitor` blocks and `hl.workspace_rule` | `hyprctl monitors` |
+| Monitors (name, mode, position, scale) and which workspace opens where | nwg-displays (Super+Ctrl+X) writes `~/.config/hypr/monitors.lua` and `workspaces.lua`, loaded after the `hl.monitor` blocks and `hl.workspace_rule` in `hyprland.lua` (so they win) | `hyprctl monitors` |
 | Backlight device | `waybar/config.jsonc` → `backlight.device` (`osd` loops over all devices) | `ls /sys/class/backlight` |
 | Battery and adapter | `waybar/config.jsonc` → `battery.bat` / `adapter`; `hyprlock.conf` (battery line); `rofi/scripts/battery.sh` (`bat=`) | `ls /sys/class/power_supply` |
 | No battery (desktop) | Remove the battery module and the hyprlock battery label | |

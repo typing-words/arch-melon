@@ -29,6 +29,7 @@ tesseract-data-eng
 tesseract-data-spa
 gpu-screen-recorder
 brightnessctl
+nwg-displays
 playerctl
 pipewire
 pipewire-alsa

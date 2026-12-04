@@ -223,6 +223,7 @@ The modifiers follow one logic:
 | `Super + =` / `Super + -` | Magnifier (`Super + Shift + -`: reset) |
 | **System** | |
 | `Super + Ctrl + B / N / A` | Bluetooth / network / audio |
+| `Super + Ctrl + X` | Display settings (nwg-displays) |
 | `Super + Ctrl + P` | Power menu (also the power key) |
 | `Super + Ctrl + Esc` | System monitor (btop) |
 | `Super + Ctrl + O` | Docker manager (lazydocker) |
@@ -291,7 +292,7 @@ All in `~/.local/bin` unless noted.
 | Power key | Opens the power menu instead of shutting down |
 | Lid | Suspends |
 | Passwords | Cancelling a polkit password window doesn't count as a failed login; 3 wrong passwords lock for 1 minute |
-| Monitors | Any monitor at its preferred mode, placed automatically; add yours in `hyprland.lua` |
+| Monitors | Any monitor at its preferred mode, placed automatically; arrange them in the display settings app (`Super + Ctrl + X`) or in `hyprland.lua` |
 | Input | US international layout (dead keys: `'` + `a` = á), Right Alt is a normal Alt, 3-finger swipe changes workspace |
 | Shell | bash + starship, zoxide, fzf, eza, bat, fastfetch on start, nvim as editor |
 
@@ -331,7 +332,7 @@ remove them.
 
 | What | Where |
 |---|---|
-| Monitors (layout, scale, rotation) | Top of `~/.config/hypr/hyprland.lua` (names: `hyprctl monitors`) |
+| Monitors (layout, scale, rotation) | Display settings app (`Super + Ctrl + X`, saves `~/.config/hypr/monitors.lua`), or by hand at the top of `~/.config/hypr/hyprland.lua` (names: `hyprctl monitors`) |
 | Browser and mail app | `browser` and `mailClient` in the same file |
 | Profile picture | Replace `~/.face`, run `./install.sh` again for the round copy in the bar |
 | Wallpapers | Add images to `~/Pictures/Wallpapers` (one random per monitor at login) |

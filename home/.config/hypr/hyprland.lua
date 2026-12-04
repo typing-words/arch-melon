@@ -33,6 +33,10 @@ hl.monitor({
     scale    = "auto",
 })
 
+-- Display settings app (nwg-displays, Super+Ctrl+X) saves its layout to monitors.lua.
+-- Loaded last so it wins over the blocks above; skipped until you first press Apply.
+if package.searchpath("monitors", package.path) then require("monitors") end
+
 
 ---------------------
 ---- MY PROGRAMS ----
@@ -194,6 +198,8 @@ hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 4.2,    bezier =
 -- Ref https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
 -- Pin a workspace to a monitor (example; names from hyprctl monitors):
 -- hl.workspace_rule({ workspace = "1", monitor = "eDP-1", default = true })
+-- Workspace-to-monitor pins saved from nwg-displays (its Workspaces dialog) win over the above.
+if package.searchpath("workspaces", package.path) then require("workspaces") end
 
 -- "Smart gaps" / "No gaps when only"
 -- uncomment all if you wish to use that.
@@ -347,6 +353,7 @@ hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"), { description = "Toggle
 hl.bind(mainMod .. " + CTRL + B", hl.dsp.exec_cmd("kitty --class popup -e bluetui"), { description = "Bluetooth settings (bluetui)" })
 hl.bind(mainMod .. " + CTRL + N", hl.dsp.exec_cmd("kitty --class popup -e impala"), { description = "Network settings (impala)" })
 hl.bind(mainMod .. " + CTRL + A", hl.dsp.exec_cmd("pavucontrol"), { description = "Audio settings (pavucontrol)" })
+hl.bind(mainMod .. " + CTRL + X", hl.dsp.exec_cmd("nwg-displays"), { description = "Display settings (nwg-displays)" })
 hl.bind(mainMod .. " + CTRL + P", hl.dsp.exec_cmd("$HOME/.config/rofi/scripts/powermenu.sh"), { description = "Power menu" })
 hl.bind(mainMod .. " + CTRL + ESCAPE", hl.dsp.exec_cmd("kitty --class popup -e btop"), { description = "System monitor (btop)" })
 hl.bind(mainMod .. " + CTRL + O", hl.dsp.exec_cmd("kitty --class popup -e lazydocker"), { description = "Docker manager (lazydocker)" })
@@ -578,6 +585,9 @@ hl.window_rule({
     size   = "1000 640",
     center = true,
 })
+
+-- Display settings (nwg-displays) floats centered at its own size.
+hl.window_rule({ name = "display-settings", match = { class = "^nwg-displays$" }, float = true, center = true })
 
 -- Picture-in-picture (Chromium and Firefox browsers; titles in English, Spanish, German and
 -- French) floats in the bottom-right corner, stays on every workspace, keeps the video's

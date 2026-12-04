@@ -67,7 +67,16 @@ Where it comes from: the arch-melon repo (see INSTALLATION & FILES).
     Default ............. Every monitor: preferred mode, auto position and
                           scale. Add one hl.monitor block per screen at the
                           top of hyprland.lua (names: hyprctl monitors).
+    nwg-displays ........ Display settings app (Super+Ctrl+X): drag screens
+                          into place, pick mode, refresh rate and scale, then
+                          Apply. It writes ~/.config/hypr/monitors.lua, which
+                          hyprland.lua loads after its own hl.monitor blocks,
+                          so it wins. Until the first Apply the file doesn't
+                          exist and is skipped. It is this machine's layout,
+                          not part of the repo (the installer never touches it).
     Workspaces .......... Not pinned; an hl.workspace_rule example is there.
+                          nwg-displays' Workspaces dialog saves pins to
+                          workspaces.lua, loaded after that example.
     HDR ................. Auto HDR off (render.cm_auto_hdr = 0): fullscreen
                           HDR video stays SDR. Auto HDR needs 10-bit, which
                           breaks some screen capture; without it Hyprland
@@ -109,6 +118,7 @@ Where it comes from: the arch-melon repo (see INSTALLATION & FILES).
   Window rules
     waybar-popups ....... Windows with class "popup" (kitty --class popup)
                           and pavucontrol float centered at 1000x640.
+    display-settings .... nwg-displays floats centered at its own size.
     picture-in-picture .. Floats bottom-right, pinned, keeps its aspect ratio
                           when resized, no initial focus. Matched by title,
                           which depends on the browser's language:
@@ -190,6 +200,7 @@ Where it comes from: the arch-melon repo (see INSTALLATION & FILES).
       Super+Ctrl+B ...... Bluetooth (bluetui)
       Super+Ctrl+N ...... Network (impala)
       Super+Ctrl+A ...... Audio (pavucontrol)
+      Super+Ctrl+X ...... Display settings (nwg-displays)
       Super+Ctrl+P ...... Power menu (same as the power key)
       Super+Ctrl+Esc .... System monitor (btop, floating)
       Super+Ctrl+O ...... Docker manager (lazydocker, floating)

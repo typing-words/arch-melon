@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Display settings app: `Super + Ctrl + X` opens nwg-displays (floating) to arrange
+  monitors and pick resolution, refresh rate and scale with the mouse. It saves to
+  `~/.config/hypr/monitors.lua` (and `workspaces.lua`), which `hyprland.lua` loads after its
+  own monitor blocks; `install.sh` never overwrites them.
 - Picture-in-picture (Chrome, Firefox and their relatives) floats pinned in the bottom-right
   corner and keeps the video's shape when resized, instead of opening as a tiled window.
   Recognized with the browser in English, Spanish, German or French.
